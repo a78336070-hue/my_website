@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Engineer Store | Eng. Ahmed</title>
+    <!-- استدعاء خط Cairo وأيقونات FontAwesome الفخمة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #0ea5e9; /* لون أزرق احترافي مدرن */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --premium-gold: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط العرض الخاص */
+        .promo-banner {
+            background: linear-gradient(45deg, #0ea5e9, #6366f1);
+            color: #fff;
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1001;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* الهيدر / بار التنقل */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 40px; /* ليأتي تحت شريط العرض */
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            font-family: sans-serif;
+        }
+        .logo span { color: var(--accent-color); }
+
+        /* القسم الرئيسي */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 180px 20px 60px 20px;
+            background: radial-gradient(circle at center, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 25px rgba(14, 165, 233, 0.4);
+            object-fit: cover;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .hero h1 span { 
+            color: var(--accent-color); 
+            font-family: sans-serif;
+            font-weight: 800;
+        }
+
+        .badge {
+            background-color: rgba(14, 165, 233, 0.1);
+            color: var(--accent-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 25px;
+        }
+
+        .english-pitch {
+            font-family: sans-serif;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 30px;
+            direction: ltr;
+        }
+
+        /* أزرار السوشيال ميديا الفخمة */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            color: #fff;
+        }
+
+        .whatsapp:hover { background-color: #25D366; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+        .facebook:hover { background-color: #1877F2; box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4); }
+        .instagram:hover { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); box-shadow: 0 5px 15px rgba(204, 35, 102, 0.4); }
+        .telegram:hover { background-color: #229ED9; box-shadow: 0 5px 15px rgba(34, 158, 217, 0.4); }
+
+        /* قسم الخدمات */
+        .services {
+            padding: 80px 8%;
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .service-card ul li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-card ul li i {
+            color: #22c55e; /* علامة صح خضراء احترافية */
+            font-size: 0.85rem;
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* التجاوب مع الموبايل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            header { padding: 15px 5%; top: 60px; }
+            .hero { padding-top: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط العرض الخاص العلوي -->
+    <div class="promo-banner">
+        🔥 عرض خاص وحصري: أول 3 عملاء ليهم خصم 20% أو تصميم لوجو مجاني مع أول موقع!
+    </div>
+
+    <!-- البار العلوي -->
+    <header>
+        <div class="logo">Professional Engineer <span>Store</span></div>
+    </header>
+
+    <!-- القسم الرئيسي التعريفي -->
+    <section class="hero">
+        <!-- استبدل your-photo.jpg برابط صورتك الشخصية المباشر -->
+        <img src="photo.jpg" alt="Eng. Ahmed" class="profile-img">
+        <div class="badge">مبرمج مواقع + هدايا رقمية 🎁</div>
+        <h1> المبرمج المحترف <span>Eng. Ahmed</span></h1>
+        <p>طالب في مدرسة WE للتكنولوجيا التطبيقية اشتغلت مع شركات قبل كده وبسلم في المعاد بالظبط. سريع - سعري كويس - شغلي نضيف. لو عايز موقع أو مفاجأة رقمية ابعتلي دلوقتي وهنظبطلك اللي في بالك!</p>
+        
+        <!-- العرض الإنجليزي للموقع -->
+        <div class="english-pitch">
+            I create professional websites & digital gifts for loved ones A ready qualified online website that meets your needs Fast creation very reasonable price, and 100% on-time delivery DM me to get started
+        </div>
+
+        <!-- روابط التواصل الاجتماعي (ضع روابطك بدلاً من علامة #) -->
+        <div class="social-links">
+            <a href="https://wa.me/2001146368415?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20Eng%20Ahmed%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%A7%D9%84%D9%87%D8%AF%D8%A7%D9%8A%D8%A7%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9" target="_blank" class="social-btn whatsapp" title="واتساب"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100080351828916" target="_blank" class="social-btn facebook" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/_a7____med_0?igsh=MXd0dDZkNnU0cDZkMA==" target="_blank" class="social-btn instagram" title="إنستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="https://t.me/Eng_A7medbotbot" target="_blank" class="social-btn telegram" title="تليجرام"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الفخم المطور -->
+    <section class="services">
+        <h2 class="section-title">الخدمات الاحترافية التي أقدمها</h2>
+        <div class="services-grid">
+            
+            <!-- الخدمة الأولى -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>تطوير المواقع الإلكترونية</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> مواقع إلكترونية جاهزة وسريعة تناسب مشروعك أو شغلك</li>
+                    <li><i class="fas fa-check"></i> تصميم متجاوب 100% مع الشاشات والموبايل</li>
+                    <li><i class="fas fa-check"></i> تسليم احترافي في الميعاد المحدد تماماً</li>
+                </ul>
+            </div>
+
+            <!-- الخدمة الثانية -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-gift"></i></div>
+                <h3>الهدايا الرقمية والمفاجآت</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> محتاج موقع أو هدية رقمية تفرح بيها حد بتحبه؟</li>
+                    <li><i class="fas fa-check"></i> أفكار إبداعية مميزة جداً للأحباب والمناسبات السعيدة</li>
+                    <li><i class="fas fa-check"></i> تنفيذ سريع يمنحهم تجربة رقمية لا تُنسى</li>
+                </ul>
+            </div>
+
+            <!-- الخدمة الثالثة -->
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-file-code"></i></div>
+                <h3>خدمة مراجعة الكود البرمجي</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> اكتشاف الأخطاء والـ Bugs قبل تسليم العميل أو الدكتور</li>
+                    <li><i class="fas fa-check"></i> تحسين سرعة وأداء الكود البرمجي الخاص بك</li>
+                    <li><i class="fas fa-check"></i> تنظيم الكود حسب أفضل الممارسات Clean Code</li>
+                    <li><i class="fas fa-check"></i> تسليم تقرير PDF كامل ومفصل بكل التعديلات اللي تمت</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- فوتر الموقع -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | Professional Engineer Store - تصميم Eng. Ahmed</p>
+    </footer>
+
+</body>
+</html>
